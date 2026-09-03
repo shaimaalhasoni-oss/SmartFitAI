@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFit AI | Smart Sportswear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            color: #f5f5ff;
+            direction: ltr;
+            transition: background 0.5s, color 0.5s;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body.light-mode { background: #f0f2f8; color: #1a1a2e; }
+        body.rtl { direction: rtl; }
+        body.ltr { direction: ltr; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a1a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #6C63FF, #00E5FF); border-radius: 10px; }
+
+        .glass-4d {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(24px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1), 0 0 40px rgba(108,99,255,0.05);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .glass-4d:hover {
+            transform: translateY(-12px) scale(1.02) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 40px 90px rgba(108,99,255,0.25), 0 0 60px rgba(108,99,255,0.08), inset 0 1px 0 rgba(255,255,255,0.2);
+            border-color: rgba(108,99,255,0.3);
+        }
+        body.light-mode .glass-4d {
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8);
+        }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+        header {
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(108,99,255,0.15);
+            transition: background 0.3s;
+        }
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom-color: rgba(108,99,255,0.15);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-shadow: 0 0 30px rgba(108,99,255,0.3);
+        }
+        .logo i {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 20px rgba(108,99,255,0.4));
+        }
+        .logo span {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+        .logo .ai {
+            background: linear-gradient(135deg, #00E5FF, #6C63FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            position: relative;
+            padding: 0.3rem 0.6rem;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -2px;
+            right: 0;
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            transition: width 0.4s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; text-shadow: 0 0 20px rgba(108,99,255,0.3); }
+        body.light-mode .nav-links a { color: #333; }
+        body.light-mode .nav-links a:hover { color: #6C63FF; }
+
+        .cart-icon { position: relative; }
+        .cart-count {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+            border-radius: 50%;
+            padding: 0.05rem 0.5rem;
+            font-size: 0.6rem;
+            position: absolute;
+            top: -10px;
+            right: -14px;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(108,99,255,0.4);
+        }
+
+        .theme-toggle, .lang-toggle {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            padding: 0.3rem 0.5rem;
+        }
+        .theme-toggle:hover, .lang-toggle:hover { transform: rotate(25deg) scale(1.1); }
+        body.light-mode .theme-toggle, body.light-mode .lang-toggle { color: #333; }
+
+        .lang-select {
+            background: rgba(255,255,255,0.08);
+            color: #ccc;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .lang-select:hover { border-color: #6C63FF; }
+        body.light-mode .lang-select {
+            background: #fff;
+            color: #333;
+            border-color: #ddd;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+        body.light-mode .hamburger { color: #333; }
+
+        .hero {
+            background: radial-gradient(ellipse at 20% 30%, rgba(108,99,255,0.15), transparent 60%),
+                        radial-gradient(ellipse at 80% 70%, rgba(0,229,255,0.08), transparent 60%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 0 0 5rem 5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60%; left: -60%;
+            width: 220%; height: 220%;
+            background: radial-gradient(circle at center, rgba(108,99,255,0.04) 0%, transparent 60%);
+            animation: rotateGlow 25s linear infinite;
+        }
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #6C63FF, #00E5FF, #6C63FF);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            z-index: 1;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .hero p { font-size: 1.1rem; color: #ccc; max-width: 550px; margin: 0.5rem auto 1.5rem; position: relative; z-index: 1; text-shadow: 0 0 30px rgba(0,0,0,0.3); }
+        body.light-mode .hero p { color: #555; }
+
+        .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+        .btn-primary {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 30px rgba(108,99,255,0.25);
+        }
+        .btn-primary:hover { transform: scale(1.08) translateY(-3px); box-shadow: 0 15px 50px rgba(108,99,255,0.4); }
+        .btn-secondary {
+            background: transparent;
+            color: #6C63FF;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            border: 2px solid #6C63FF;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(108,99,255,0.05);
+        }
+        .btn-secondary:hover { background: #6C63FF; color: #fff; box-shadow: 0 10px 40px rgba(108,99,255,0.3); transform: scale(1.05); }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 1.8rem;
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(108,99,255,0.1);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: rgba(255,255,255,0.03);
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .feature-card:hover { border-color: rgba(108,99,255,0.3); transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px rgba(108,99,255,0.08); }
+        .feature-icon { font-size: 2.8rem; color: #6C63FF; margin-bottom: 0.8rem; filter: drop-shadow(0 0 20px rgba(108,99,255,0.2)); }
+        .feature-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff; }
+        body.light-mode .feature-card h3 { color: #1a1a2e; }
+        .feature-card p { color: #aaa; line-height: 1.7; font-size: 0.9rem; }
+        body.light-mode .feature-card p { color: #666; }
+
+        .shop-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.8rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .shop-controls input[type="text"] {
+            flex: 1;
+            min-width: 180px;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 0.9rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        body.light-mode .shop-controls input[type="text"] {
+            background: #fff;
+            color: #1a1a2e;
+            border-color: #ddd;
+        }
+        .shop-controls input[type="text"]:focus { outline: none; border-color: #6C63FF; box-shadow: 0 0 30px rgba(108,99,255,0.05); }
+
+        .filter-btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.03);
+            color: #bbb;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+            border-color: transparent;
+            transform: scale(1.08);
+            box-shadow: 0 5px 30px rgba(108,99,255,0.25);
+        }
+        body.light-mode .filter-btn {
+            background: #fff;
+            color: #333;
+            border-color: #ddd;
+        }
+        body.light-mode .filter-btn:hover,
+        body.light-mode .filter-btn.active {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .product-card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 1.8rem;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-14px) scale(1.03) rotateX(2deg);
+            border-color: rgba(108,99,255,0.3);
+            box-shadow: 0 30px 80px rgba(108,99,255,0.12), 0 0 40px rgba(108,99,255,0.04);
+        }
+        body.light-mode .product-card {
+            background: #fff;
+            border-color: #e8e8f0;
+        }
+        .product-img { width: 100%; height: 190px; object-fit: cover; }
+        .product-info { padding: 1rem; }
+        .product-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.2rem; color: #fff; }
+        body.light-mode .product-title { color: #1a1a2e; }
+        .product-category { font-size: 0.7rem; color: #888; margin-bottom: 0.3rem; }
+        .product-price { color: #6C63FF; font-weight: 700; font-size: 1.2rem; }
+
+        .size-selector {
+            display: flex;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0;
+        }
+        .size-btn {
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: #ccc;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.3s;
+        }
+        .size-btn:hover, .size-btn.active {
+            background: #6C63FF;
+            color: #fff;
+            border-color: #6C63FF;
+        }
+        body.light-mode .size-btn { color: #333; border-color: #ddd; }
+        body.light-mode .size-btn:hover,
+        body.light-mode .size-btn.active {
+            background: #6C63FF;
+            color: #fff;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+        .product-actions button {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-size: 0.8rem;
+        }
+        .btn-add {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+        }
+        .btn-add:hover { transform: scale(1.05); box-shadow: 0 5px 30px rgba(108,99,255,0.3); }
+        .btn-wishlist {
+            background: rgba(255,255,255,0.05);
+            color: #ff6b81;
+            font-size: 1.1rem;
+            flex: 0 0 42px;
+        }
+        .btn-wishlist:hover { background: rgba(255,107,129,0.15); transform: scale(1.1); }
+        .btn-wishlist.liked { background: #ff6b81; color: #fff; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 2rem;
+            max-width: 550px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(108,99,255,0.2);
+        }
+        body.light-mode .modal-content {
+            background: #fff;
+            color: #1a1a2e;
+        }
+        .modal-content h3 { margin-bottom: 1.5rem; text-align: center; }
+        .modal-content .order-summary {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background: rgba(108,99,255,0.06);
+            border-radius: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .modal-content .order-summary .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+        body.light-mode .modal-content .order-summary .item {
+            border-bottom-color: #ddd;
+        }
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        body.light-mode .modal-content input,
+        body.light-mode .modal-content select {
+            background: #f5f5f5;
+            color: #1a1a2e;
+            border-color: #ddd;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .modal-actions button {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-confirm { background: linear-gradient(135deg, #6C63FF, #00E5FF); color: #fff; }
+        .btn-cancel { background: #ff4757; color: #fff; }
+
+        #adminLogin {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+        #adminLogin.active { display: flex; }
+        #adminLogin .login-box {
+            background: #1a1a2e;
+            padding: 2.5rem;
+            border-radius: 2rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(108,99,255,0.2);
+        }
+        body.light-mode #adminLogin .login-box {
+            background: #fff;
+            color: #1a1a2e;
+        }
+        #adminLogin .login-box h2 { margin-bottom: 1.5rem; }
+        #adminLogin .login-box input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+        }
+        body.light-mode #adminLogin .login-box input {
+            background: #f5f5f5;
+            color: #1a1a2e;
+            border-color: #ddd;
+        }
+        #adminLogin .login-box .login-error {
+            color: #ff4757;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            display: none;
+        }
+
+        #recommendResult { margin-top: 2rem; display: none; }
+        #recommendResult .rec-card {
+            background: rgba(255,255,255,0.06);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid rgba(108,99,255,0.2);
+            box-shadow: 0 10px 40px rgba(108,99,255,0.08);
+            text-align: center;
+        }
+        body.light-mode #recommendResult .rec-card {
+            background: rgba(255,255,255,0.9);
+            border-color: rgba(108,99,255,0.2);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.06);
+        }
+        .rec-info h3 { font-size: 1.5rem; margin-bottom: 0.3rem; color: #fff; }
+        body.light-mode .rec-info h3 { color: #1a1a2e; }
+        .rec-info p { margin: 0.3rem 0; color: #ccc; font-size: 0.95rem; }
+        body.light-mode .rec-info p { color: #444 !important; }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .profile-grid input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-size: 0.9rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        .profile-grid input:focus { outline: none; border-color: #6C63FF; box-shadow: 0 0 30px rgba(108,99,255,0.05); }
+        body.light-mode .profile-grid input {
+            background: #fff;
+            color: #1a1a2e;
+            border-color: #ddd;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+        .payment-option {
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .payment-option:hover, .payment-option.active {
+            border-color: #6C63FF;
+            background: rgba(108,99,255,0.1);
+            color: #fff;
+            transform: scale(1.05);
+            box-shadow: 0 5px 30px rgba(108,99,255,0.1);
+        }
+        .payment-option i { font-size: 1.2rem; color: #6C63FF; }
+        body.light-mode .payment-option {
+            color: #333;
+            background: #fff;
+            border-color: #ddd;
+        }
+        body.light-mode .payment-option:hover,
+        body.light-mode .payment-option.active {
+            background: rgba(108,99,255,0.05);
+            border-color: #6C63FF;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .cart-item button {
+            background: #ff4757;
+            color: #fff;
+            border: none;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .cart-item button:hover { transform: scale(1.1); }
+
+        .page { display: none; animation: fadeSlideIn 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+        .page.active { display: block; }
+        @keyframes fadeSlideIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .admin-section {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        body.light-mode .admin-section { background: rgba(0,0,0,0.02); }
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        .admin-tabs button {
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #ccc;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .admin-tabs button:hover,
+        .admin-tabs button.active {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+            border-color: transparent;
+        }
+        body.light-mode .admin-tabs button {
+            background: #fff;
+            color: #333;
+            border-color: #ddd;
+        }
+        body.light-mode .admin-tabs button:hover,
+        body.light-mode .admin-tabs button.active {
+            background: linear-gradient(135deg, #6C63FF, #00E5FF);
+            color: #fff;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .admin-table th, .admin-table td {
+            padding: 0.7rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #f5f5ff;
+        }
+        body.light-mode .admin-table th,
+        body.light-mode .admin-table td {
+            color: #1a1a2e;
+            border-bottom-color: #ddd;
+        }
+        .admin-table th { color: #6C63FF; font-weight: 600; }
+        body.light-mode .admin-table th { color: #6C63FF; }
+
+        .status-pending { color: #ffa502; }
+        .status-shipped { color: #2ecc71; }
+        .status-delivered { color: #6C63FF; }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .admin-form-grid input, .admin-form-grid select {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+        }
+        body.light-mode .admin-form-grid input,
+        body.light-mode .admin-form-grid select {
+            background: #fff;
+            color: #1a1a2e;
+            border-color: #ddd;
+        }
+
+        .rec-product-match {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(108,99,255,0.08);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .rec-product-match img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 1rem;
+        }
+
+        footer {
+            background: rgba(10,10,26,0.92);
+            padding: 2.5rem 2rem 1rem;
+            margin-top: 3rem;
+            border-radius: 4rem 4rem 0 0;
+            border-top: 1px solid rgba(108,99,255,0.08);
+            backdrop-filter: blur(10px);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.8rem;
+        }
+        .footer-section h4 { margin-bottom: 0.8rem; color: #6C63FF; font-size: 1rem; }
+        .footer-section a {
+            color: #888;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.4rem;
+            transition: color 0.3s;
+            font-size: 0.85rem;
+        }
+        .footer-section a:hover { color: #6C63FF; }
+        .footer-bottom { text-align: center; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.04); margin-top: 1.5rem; color: #666; font-size: 0.8rem; }
+
+        /* ===== FIX: Admin panel text in light mode ===== */
+        body.light-mode .admin-section label,
+        body.light-mode .admin-section span,
+        body.light-mode .admin-section .admin-form-grid input,
+        body.light-mode .admin-section .admin-form-grid select {
+            color: #1a1a2e !important;
+        }
+
+        body.light-mode .admin-section .admin-form-grid input::placeholder {
+            color: #888 !important;
+        }
+
+        body.light-mode .admin-section .admin-form-grid input,
+        body.light-mode .admin-section .admin-form-grid select {
+            background: #ffffff !important;
+            border-color: #d0d0e0 !important;
+        }
+
+        body.light-mode #recommendForm input,
+        body.light-mode #recommendForm select,
+        body.light-mode .profile-grid input,
+        body.light-mode #deliveryAddress {
+            color: #1a1a2e !important;
+            background: #ffffff !important;
+            border-color: #d0d0e0 !important;
+        }
+        body.light-mode #recommendForm input::placeholder,
+        body.light-mode .profile-grid input::placeholder { color: #888 !important; }
+        body.light-mode .rec-info p,
+        body.light-mode #recommendResult p,
+        body.light-mode .rec-info strong { color: #333 !important; }
+        body.light-mode .rec-info h3 { color: #1a1a2e !important; }
+        body.light-mode #recommendResult .rec-card {
+            background: rgba(255,255,255,0.95);
+            border-color: rgba(108,99,255,0.25);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links:not(.open) { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                background: rgba(10,10,26,0.98);
+                padding: 1.5rem;
+                gap: 1rem;
+                backdrop-filter: blur(20px);
+                border-bottom: 1px solid rgba(108,99,255,0.1);
+            }
+            body.light-mode .nav-links.open { background: rgba(255,255,255,0.98); }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.7rem; }
+            .profile-grid { grid-template-columns: 1fr; }
+            .rec-card { flex-direction: column; text-align: center; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+            .shop-controls { flex-direction: column; align-items: stretch; }
+            .filter-btn { text-align: center; }
+            nav { padding: 0.6rem 1rem; }
+            .logo { font-size: 1.2rem; }
+            .payment-options { flex-direction: column; align-items: stretch; }
+            .modal-content { padding: 1.5rem; }
+            .admin-form-grid { grid-template-columns: 1fr; }
+            .admin-table { font-size: 0.7rem; }
+            .admin-table th, .admin-table td { padding: 0.3rem; }
+            .rec-product-match { flex-direction: column; text-align: center; }
+        }
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+            .product-info { padding: 0.6rem; }
+            .product-title { font-size: 0.8rem; }
+            .product-price { font-size: 0.9rem; }
+            .size-btn { font-size: 0.6rem; padding: 0.1rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div id="adminLogin">
+    <div class="login-box">
+        <h2>🔐 <span data-key="admin_login">Admin Login</span></h2>
+        <p style="color:#888; margin-bottom:1rem;" data-key="admin_login_hint">Enter password</p>
+        <input type="password" id="adminPassword" placeholder="••••••" maxlength="20">
+        <div class="login-error" id="adminLoginError">❌ <span data-key="admin_login_error">Incorrect password</span></div>
+        <button class="btn-primary" onclick="checkAdminLogin()" style="width:100%; border:none; padding:0.8rem; border-radius:40px; cursor:pointer;">
+            <span data-key="admin_login_btn">Login</span>
+        </button>
+        <button class="btn-cancel" onclick="closeAdminLogin()" style="width:100%; margin-top:0.8rem; border:none; padding:0.8rem; border-radius:40px; cursor:pointer; background:#ff4757; color:#fff;">
+            <span data-key="admin_cancel">Cancel</span>
+        </button>
+    </div>
+</div>
+
+<!-- ===== CHECKOUT MODAL ===== -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <h3 id="modalTitle">📦 <span data-key="checkout_title">Order Confirmation</span></h3>
+        <div id="modalOrderSummary" class="order-summary"></div>
+        <input type="text" id="modalCustomerName" placeholder="Full Name *" data-key="checkout_name">
+        <input type="tel" id="modalCustomerPhone" placeholder="Phone Number *" data-key="checkout_phone">
+        <input type="text" id="modalCustomerAddress" placeholder="Delivery Address *" data-key="checkout_address">
+        <select id="modalPaymentMethod">
+            <option value="cash" data-key="pay_cash">💵 Cash on Delivery</option>
+            <option value="card" data-key="pay_card">💳 Credit Card</option>
+            <option value="applepay" data-key="pay_apple">📱 Apple Pay</option>
+            <option value="bank" data-key="pay_bank">🏦 Bank Transfer</option>
+        </select>
+        <div class="modal-actions">
+            <button class="btn-confirm" onclick="confirmCheckout()"><span data-key="checkout_confirm">✅ Confirm Order</span></button>
+            <button class="btn-cancel" onclick="closeCheckout()"><span data-key="checkout_cancel">❌ Cancel</span></button>
+        </div>
+    </div>
+</div>
+
+<header>    
+    <nav>
+        <div class="logo">
+            <i class="fas fa-running"></i>
+            <span>SmartFit</span> <span class="ai">AI</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-page="home" class="active"><i class="fas fa-home"></i> <span data-key="nav_home">Home</span></a></li>
+            <li><a href="#" data-page="recommend"><i class="fas fa-brain"></i> <span data-key="nav_recommend">Recommendations</span></a></li>
+            <li><a href="#" data-page="shop"><i class="fas fa-tshirt"></i> <span data-key="nav_shop">Shop</span></a></li>
+            <li><a href="#" data-page="profile"><i class="fas fa-user"></i> <span data-key="nav_profile">Profile</span></a></li>
+            <li><a href="#" data-page="wishlist"><i class="fas fa-heart"></i> <span data-key="nav_wishlist">Wishlist</span></a></li>
+            <li><a href="#" data-page="cart"><i class="fas fa-shopping-cart"></i> <span data-key="nav_cart">Cart</span> <span class="cart-count" id="cartCount">0</span></a></li>
+            <li style="display:none;"><a href="#" data-page="admin"><i class="fas fa-user-shield"></i> <span data-key="nav_admin">Admin</span></a></li>
+            <li>
+                <select class="lang-select" id="langSelect">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ar">🇦🇪 العربية</option>
+                </select>
+            </li>
+            <li><button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button></li>
+        </ul>
+        <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    </nav>
+</header>
+
+<main id="app">
+    <!-- HOME -->
+    <div id="home" class="page active">  
+        <section class="hero">
+            <h1><span data-key="hero_title">Smart Sportswear</span><br><span data-key="hero_sub">Powered by AI</span></h1>
+            <p data-key="hero_desc">Get accurate size, fabric, and design recommendations based on your measurements, activity, and climate — in seconds.</p>
+            <div class="btn-group">
+                <a href="#" data-page="recommend" class="btn-primary"><span data-key="hero_btn1">✨ Try Smart Fit</span></a>
+                <a href="#" data-page="shop" class="btn-secondary"><span data-key="hero_btn2">🛍️ Shop Now</span></a>
+            </div>
+        </section>
+        <div class="container">
+            <section><h2 class="section-title" data-key="features_title">✨ Why SmartFit AI?</h2>
+                <div class="features-grid">
+                    <div class="feature-card glass-4d"><div class="feature-icon"><i class="fas fa-ruler-combined"></i></div><h3 data-key="f1_title">Precise Measurements</h3><p data-key="f1_desc">Analyze height, weight, and chest to find your perfect size.</p></div>
+                    <div class="feature-card glass-4d"><div class="feature-icon"><i class="fas fa-cloud-sun"></i></div><h3 data-key="f2_title">Climate-Aware Fabrics</h3><p data-key="f2_desc">Choose the right material for hot, cold, or moderate weather.</p></div>
+                    <div class="feature-card glass-4d"><div class="feature-icon"><i class="fas fa-running"></i></div><h3 data-key="f3_title">Activity-Specific Design</h3><p data-key="f3_desc">Special designs for running, yoga, football, and gym.</p></div>
+                </div>
+            </section>
+            <section><h2 class="section-title" data-key="trending_title">🔥 Trending Products</h2>
+                <div class="products-grid" id="homeProducts"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- RECOMMEND -->
+    <div id="recommend" class="page">
+        <div class="container" style="max-width:700px; margin:3rem auto;">
+            <div class="glass-4d" style="padding:2.2rem;">
+                <h2 style="text-align:center; margin-bottom:1.5rem;" data-key="rec_title">🤖 Smart AI Recommendation</h2>
+                <form id="recommendForm">
+                    <div style="display:block; margin-bottom:0.3rem; font-weight:600; color:#ccc; font-size:0.95rem;" data-key="select_Height">📏 Height (cm):</div>
+                    <input type="number" id="recHeight" placeholder="Height (cm)" required style="width:100%; padding:0.8rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; margin-bottom:0.8rem;">
+                    
+                    <div style="display:block; margin-bottom:0.3rem; font-weight:600; color:#ccc; font-size:0.95rem;" data-key="select_Weight">⚖️ Weight (kg):</div>
+                    <input type="number" id="recWeight" placeholder="Weight (kg)" required style="width:100%; padding:0.8rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; margin-bottom:0.8rem;">
+                    
+                    <div style="display:block; margin-bottom:0.3rem; font-weight:600; color:#ccc; font-size:0.95rem;" data-key="select_Chest">📏 Chest Circumference (cm):</div>
+                    <input type="number" id="recChest" placeholder="Chest (cm)" style="width:100%; padding:0.8rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; margin-bottom:1.2rem;">
+
+                    <div style="display:block; margin-bottom:0.3rem; font-weight:600; color:#ccc; font-size:0.95rem;" data-key="select_activity">🏃 Sport Type:</div>
+                    <select id="recActivity" style="width:100%; padding:0.8rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; margin-bottom:1.2rem;">
+                        <option value="running" data-key="act_running">🏃 Running</option>
+                        <option value="yoga" data-key="act_yoga">🧘 Yoga</option>
+                        <option value="football" data-key="act_football">⚽ Football</option>
+                        <option value="gym" data-key="act_gym">💪 Gym</option>
+                    </select>
+
+                    <div style="display:block; margin-bottom:0.3rem; font-weight:600; color:#ccc; font-size:0.95rem;" data-key="select_climate">🌤️ Climate:</div>
+                    <select id="recClimate" style="width:100%; padding:0.8rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; margin-bottom:1.2rem;">
+                        <option value="hot" data-key="cli_hot">☀️ Hot</option>
+                        <option value="moderate" data-key="cli_moderate">🌤️ Moderate</option>
+                        <option value="cold" data-key="cli_cold">❄️ Cold</option>
+                    </select>
+
+                    <div style="display:block; margin-bottom:0.3rem; font-weight:600; color:#ccc; font-size:0.95rem;" data-key="select_garment">🧥 Garment Type:</div>
+                    <select id="recGarment" style="width:100%; padding:0.8rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; margin-bottom:1.5rem;">
+                        <option value="any" data-key="garment_any">✨ Any</option>
+                        <option value="shoes" data-key="garment_shoes">👟 Shoes</option>
+                        <option value="tshirt" data-key="garment_tshirt">👕 T-Shirt</option>
+                        <option value="jacket" data-key="garment_jacket">🧥 Jacket</option>
+                        <option value="pants" data-key="garment_pants">👖 Pants</option>
+                    </select>
+
+                    <button type="submit" class="btn-primary" style="width:100%; border:none; padding:0.9rem;" data-key="rec_btn">✨ Get Recommendation</button>
+                </form>
+                <div id="recommendResult" style="margin-top: 2.5rem;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHOP -->
+    <div id="shop" class="page">
+        <div class="container">
+            <h2 class="section-title" data-key="shop_title">🛍️ All Products</h2>
+            <div class="shop-controls">
+                <input type="text" id="searchInput" placeholder="🔍 Search for a product..." data-key="search_placeholder">
+                <button class="filter-btn active" data-filter="all" data-key="filter_all">All</button>
+                <button class="filter-btn" data-filter="shoes" data-key="filter_shoes">👟 Shoes</button>
+                <button class="filter-btn" data-filter="jacket" data-key="filter_jacket">🧥 Jackets</button>
+                <button class="filter-btn" data-filter="tshirt" data-key="filter_tshirt">👕 T-Shirts</button>
+                <button class="filter-btn" data-filter="pants" data-key="filter_pants">👖 Pants</button>
+                <button class="filter-btn" data-filter="women" data-key="filter_women">👩 Women</button>
+                <button class="filter-btn" data-filter="men" data-key="filter_men">👨 Men</button>
+                <button class="filter-btn" data-filter="hijab" data-key="filter_hijab">🧕 Hijabi</button>
+                <button class="filter-btn" data-filter="kids" data-key="filter_kids">🧒 Kids</button>
+                <button class="filter-btn" data-filter="elderly" data-key="filter_elderly">👴 Elderly</button>
+            </div>
+            <div class="products-grid" id="shopProducts"></div>
+        </div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div id="wishlist" class="page">
+        <div class="container">
+            <h2 class="section-title" data-key="wishlist_title">❤️ Wishlist</h2>
+            <div class="products-grid" id="wishlistProducts"></div>
+        </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="profile" class="page">
+        <div class="container" style="max-width:850px; margin:3rem auto;">
+            <div class="glass-4d" style="padding:2.5rem;">
+                <h2 style="text-align:center; margin-bottom:1.8rem;" data-key="profile_title">👤 My Profile</h2>
+                <div class="profile-grid">
+                    <input type="text" id="profName" placeholder="Full Name" data-key="prof_name">
+                    <input type="number" id="profAge" placeholder="Age" data-key="prof_age">
+                    <input type="text" id="profSkin" placeholder="Skin Tone (Light/Medium/Dark)" data-key="prof_skin">
+                    <input type="number" id="profHeight" placeholder="Height (cm)" data-key="prof_height">
+                    <input type="number" id="profWeight" placeholder="Weight (kg)" data-key="prof_weight">
+                    <input type="tel" id="profPhone" placeholder="Phone Number" data-key="prof_phone">
+                    <input type="email" id="profEmail" placeholder="Email" data-key="prof_email">
+                    <input type="text" id="profLocation" placeholder="Location (City)" data-key="prof_location">
+                    <input type="text" id="profAddress" placeholder="Delivery Address" data-key="prof_address" style="grid-column: span 2;">
+                </div>
+                <button id="saveProfileBtn" class="btn-primary" style="width:100%; margin-top:1.5rem; border:none;" data-key="profile_save">💾 Save Data</button>
+                <p id="profileStatus" style="text-align:center; margin-top:0.8rem; color:#6C63FF;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART -->
+    <div id="cart" class="page">
+        <div class="container" style="max-width:850px; margin:3rem auto;">
+            <h2 class="section-title" data-key="cart_title">🛒 Shopping Cart</h2>
+            <div id="cartItems" class="glass-4d" style="padding:1.8rem;"></div>
+            <div id="cartTotal" style="text-align:left; margin-top:1rem; font-size:1.2rem;"></div>
+
+            <div style="margin:1.5rem 0;">
+                <label style="display:block; margin-bottom:0.5rem; font-weight:600;" data-key="delivery_address">📍 Delivery Address:</label>
+                <input type="text" id="deliveryAddress" placeholder="Enter your delivery address..." style="width:100%; padding:0.8rem 1.5rem; border-radius:50px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.04); color:#fff; font-size:0.95rem;">
+            </div>
+
+            <div style="margin:1.5rem 0;">
+                <label style="display:block; margin-bottom:0.8rem; font-weight:600;" data-key="payment_method">💳 Payment Method:</label>
+                <div class="payment-options" id="paymentOptions">
+                    <div class="payment-option active" data-payment="cash"><i class="fas fa-money-bill-wave"></i> <span data-key="pay_cash">Cash on Delivery</span></div>
+                    <div class="payment-option" data-payment="card"><i class="fas fa-credit-card"></i> <span data-key="pay_card">Credit Card</span></div>
+                    <div class="payment-option" data-payment="applepay"><i class="fab fa-apple-pay"></i> <span data-key="pay_apple">Apple Pay</span></div>
+                    <div class="payment-option" data-payment="bank"><i class="fas fa-university"></i> <span data-key="pay_bank">Bank Transfer</span></div>
+                </div>
+            </div>
+
+            <button id="checkoutBtn" class="btn-primary" style="width:100%; margin-top:1rem; border:none;" data-key="cart_checkout">💳 Checkout</button>
+        </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="admin" class="page">
+        <div class="container">
+            <div class="admin-section glass-4d">
+                <h2 style="text-align:center; margin-bottom:1.5rem;"><i class="fas fa-user-shield"></i> <span data-key="nav_admin">Admin Panel</span></h2>
+                
+                <div class="admin-tabs">
+                    <button class="active" data-tab="admin-orders">📦 Orders</button>
+                    <button data-tab="admin-products">🛍️ Products</button>
+                </div>
+
+                <div id="tab-admin-orders" class="tab-content active">
+                    <h3 data-key="admin_orders_title">📋 All Orders</h3>
+                    <div id="adminOrdersList"></div>
+                </div>
+
+                <div id="tab-admin-products" class="tab-content">
+                    <h3 data-key="admin_add_product">➕ Add New Product</h3>
+                    <div style="margin-bottom:2rem; padding:1.5rem; background:rgba(108,99,255,0.05); border-radius:1.5rem;">
+                        <div class="admin-form-grid">
+                            <input type="text" id="prodName" placeholder="Product Name (Arabic)">
+                            <input type="text" id="prodNameEn" placeholder="Product Name (English)">
+                            <input type="number" id="prodPrice" placeholder="Price (AED)">
+                            <input type="text" id="prodImage" placeholder="Image URL">
+                            <select id="prodCategory">
+                                <option value="shoes">👟 Shoes</option>
+                                <option value="jacket">🧥 Jackets</option>
+                                <option value="tshirt">👕 T-Shirts</option>
+                                <option value="pants">👖 Pants</option>
+                            </select>
+                            <select id="prodGender">
+                                <option value="unisex">Unisex</option>
+                                <option value="women">Women</option>
+                                <option value="men">Men</option>
+                            </select>
+                            <select id="prodAge">
+                                <option value="adult">Adult</option>
+                                <option value="kids">Kids</option>
+                                <option value="elderly">Elderly</option>
+                            </select>
+                            <select id="prodClimate">
+                                <option value="hot">☀️ Hot</option>
+                                <option value="moderate">🌤️ Moderate</option>
+                                <option value="cold">❄️ Cold</option>
+                            </select>
+                            <div style="grid-column: span 2; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items:center;">
+                                <label style="display:flex; align-items:center; gap:0.3rem;">
+                                    <input type="checkbox" id="prodHijab"> Hijabi
+                                </label>
+                                <span style="margin-right:1rem;">Size Type:</span>
+                                <select id="prodSizeType" style="padding:0.3rem 0.8rem; border-radius:30px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); color:#fff;">
+                                    <option value="letters">Letters (S,M,L)</option>
+                                    <option value="numbers">Numbers (Shoes)</option>
+                                </select>
+                                <span style="margin-right:0.5rem;">Available Sizes:</span>
+                                <div id="sizeCheckboxes" style="display:flex; flex-wrap:wrap; gap:0.3rem;"></div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" onclick="adminAddProduct()" style="width:100%; margin-top:1rem;">➕ Add Product</button>
+                    </div>
+                    <h3 data-key="admin_products_list">📋 Current Products</h3>
+                    <div id="adminProductsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section"><h4>SmartFit AI</h4><p style="color:#888;" data-key="footer_desc">Smart sportswear recommendations powered by AI</p></div>
+            <div class="footer-section"><h4 data-key="footer_links">Quick Links</h4>
+                <a href="#" data-page="home"><span data-key="nav_home">Home</span></a>
+                <a href="#" data-page="recommend"><span data-key="nav_recommend">Recommendations</span></a>
+                <a href="#" data-page="shop"><span data-key="nav_shop">Shop</span></a>
+            </div>
+            <div class="footer-section"><h4 data-key="footer_social">Follow Us</h4>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 SmartFit AI – Capstone Project | <span data-key="footer_rights">All Rights Reserved</span></p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem 1.5rem; margin-top:0.5rem; font-size:0.85rem; color:#aaa;">
+                <span>👩 Shayma Mohammed Alshemeili - H00473012</span>
+                <span>👩 Hessa bin Thani - H00460442</span>
+                <span>👩 Shahad Mohammed - H00460365</span>
+                <span>👩 Aisha Ahmed - H00494446</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const ADMIN_PASSWORD = 'admin2026';
+const LETTER_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const NUMBER_SIZES = ['36', '37', '38', '39', '40', '41', '42', '43', '44', '45'];
+
+const defaultProducts = [
+    { id: 1, name: 'حذاء جري احترافي', nameEn: 'Pro Running Shoes', price: 180, image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfF_TvQJ5TI7uxPhv65Phu0i2GC9OKbFa2hSMUmBc9WdmN3SZYGs9UoaV9&s=10', category: 'shoes', gender: 'unisex', age: 'adult', climate: 'hot', sizeType: 'numbers', sizes: ['39','40','41','42','43'] },
+    { id: 2, name: 'حذاء يوجا خفيف', nameEn: 'Light Yoga Shoes', price: 140, image: 'https://m.media-amazon.com/images/I/71roW9JTvTL._AC_UY350_.jpg', category: 'shoes', gender: 'women', age: 'adult', climate: 'moderate', sizeType: 'numbers', sizes: ['36','37','38','39','40'] },
+    { id: 3, name: 'حذاء كرة قدم', nameEn: 'Football Boots', price: 200, image: 'https://img.kwcdn.com/product/fancy/733e351d-6076-4ad1-95b7-8461a0248cd7.jpg?imageView2/2/w/800/q/70/format/avif', category: 'shoes', gender: 'men', age: 'adult', climate: 'moderate', sizeType: 'numbers', sizes: ['40','41','42','43','44'] },
+    { id: 4, name: 'جاكيت رياضي حراري', nameEn: 'Thermal Sports Jacket', price: 150, image: 'https://img.kwcdn.com/product/fancy/10eedcfe-98eb-4075-a154-ee78501dc3dc.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp', category: 'jacket', gender: 'unisex', age: 'adult', climate: 'cold', sizeType: 'letters', sizes: ['S','M','L','XL','XXL'] },
+    { id: 5, name: 'جاكيت خفيف للمشي', nameEn: 'Light Walking Jacket', price: 120, image: 'https://img01.ztat.net/article/spp-media-p1/34d85ebde3834aaab2ff23d0c1e77706/651af3314ecc46988f20748e7b39cf24.jpg?imwidth=200', category: 'jacket', gender: 'women', age: 'adult', climate: 'moderate', sizeType: 'letters', sizes: ['S','M','L'] },
+    { id: 6, name: 'جاكيت رياضي للجري', nameEn: 'Running Windbreaker', price: 130, image: 'https://www.sub4apparel.com/cdn/shop/files/SUB4-U1408-W1408-Cycling-Running-Rain-Jacket-Action-Clear-Front.png?v=1778645415&width=460', category: 'jacket', gender: 'men', age: 'adult', climate: 'moderate', sizeType: 'letters', sizes: ['M','L','XL'] },
+    { id: 7, name: 'تيشيرت جري CoolRun', nameEn: 'CoolRun Running T-Shirt', price: 89, image: 'https://sabar.store/wp-content/uploads/2025/10/sabar-entitled-oversized-t-shirt-front-half-shot-scaled.webp', category: 'tshirt', gender: 'unisex', age: 'adult', climate: 'hot', sizeType: 'letters', sizes: ['S','M','L','XL'] },
+    { id: 8, name: 'تيشيرت يوجا قطني', nameEn: 'Cotton Yoga T-Shirt', price: 75, image: 'https://www.9shineslabel.com/cdn/shop/files/Purple_Cotton_Yoga_T-Shirt_1.jpg?v=1757519952', category: 'tshirt', gender: 'women', age: 'adult', climate: 'moderate', sizeType: 'letters', sizes: ['S','M','L'] },
+    { id: 9, name: 'تيشيرت جيم رياضي', nameEn: 'Gym Athletic T-Shirt', price: 65, image: 'https://www.mgactivewear.com/images/thumbs/0003247_gorilla-wear-branson-t-shirt-army-green_1000.jpeg', category: 'tshirt', gender: 'men', age: 'adult', climate: 'hot', sizeType: 'letters', sizes: ['M','L','XL','XXL'] },
+    { id: 10, name: 'تيشيرت محجبات رياضي', nameEn: 'Hijabi Sports T-Shirt', price: 85, image: 'https://cdn.dsmcdn.com/mnresize/620/920/ty1604/prod/QC/20241120/21/204b275b-7f05-3f4a-9686-f7f992682b10/1_org_zoom.jpg', category: 'tshirt', gender: 'women', age: 'adult', climate: 'moderate', hijab: true, sizeType: 'letters', sizes: ['S','M','L','XL'] },
+    { id: 11, name: 'بنطلون يوجا مرن', nameEn: 'Flex Yoga Pants', price: 120, image: 'https://getfith.co/cdn/shop/files/FITH_PHOTO_3FITH_PHOTO_3_copy_26.jpg?v=1781200876', category: 'pants', gender: 'women', age: 'adult', climate: 'moderate', sizeType: 'letters', sizes: ['XS','S','M','L'] },
+    { id: 12, name: 'سروال جري طويل', nameEn: 'Long Running Pants', price: 95, image: 'https://cdn.media.amplience.net/i/frasersdev/45403903_o_a8?fmt=auto&upscale=false&w=767&h=767&v=20240417082012&sm=scaleFit&$h-ttl$', category: 'pants', gender: 'men', age: 'adult', climate: 'cold', sizeType: 'letters', sizes: ['M','L','XL'] },
+    { id: 13, name: 'بنطلون رياضي واسع', nameEn: 'Loose Sports Pants', price: 100, image: 'https://media.centrepointstores.com/i/centrepoint/3523571-STARJOGA26-SPW2660626_01-2100.jpg?$prodimg-d-prt-2$&$quality-standard$&fmt=auto&sm=c', category: 'pants', gender: 'unisex', age: 'adult', climate: 'moderate', sizeType: 'letters', sizes: ['S','M','L','XL','XXL'] },
+    { id: 14, name: 'تيشيرت أطفال رياضي', nameEn: 'Kids Sports T-Shirt', price: 55, image: 'https://img.kwcdn.com/product/open/5a84d1047cf34eaeb4537a12ddc86d8c-goods.jpeg?imageView2/2/w/800/q/70/format/avif', category: 'tshirt', gender: 'unisex', age: 'kids', climate: 'hot', sizeType: 'letters', sizes: ['XS','S','M'] },
+    { id: 15, name: 'حذاء أطفال للجري', nameEn: 'Kids Running Shoes', price: 80, image: 'https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/W67348s.jpg?im=Resize,width=750', category: 'shoes', gender: 'unisex', age: 'kids', climate: 'moderate', sizeType: 'numbers', sizes: ['32','33','34','35','36'] },
+    { id: 16, name: 'جاكيت مريح لكبار السن', nameEn: 'Comfort Jacket for Elderly', price: 140, image: 'https://gw.alicdn.com/imgextra/i2/1591619776/TB2ly9vJ4WYBuNjy1zkXXXGGpXa_!!1591619776.jpg_540x540.jpg', category: 'jacket', gender: 'unisex', age: 'elderly', climate: 'cold', sizeType: 'letters', sizes: ['M','L','XL','XXL'] },
+    { id: 17, name: 'حذاء مريح للمشي', nameEn: 'Comfort Walking Shoes', price: 110, image: 'https://m.media-amazon.com/images/I/51Ca+7fItvL._SS400_.jpg', category: 'shoes', gender: 'unisex', age: 'elderly', climate: 'moderate', sizeType: 'numbers', sizes: ['38','39','40','41','42'] },
+    { id: 18, name: 'تيشيرت محجبات طويل', nameEn: 'Long Hijabi T-Shirt', price: 90, image: 'https://cdn.dsmcdn.com/mnresize/620/920/ty1604/prod/QC/20241120/21/204b275b-7f05-3f4a-9686-f7f992682b10/1_org_zoom.jpg', category: 'tshirt', gender: 'women', age: 'adult', climate: 'moderate', hijab: true, sizeType: 'letters', sizes: ['S','M','L','XL'] },
+    { id: 19, name: 'جاكيت محجبات', nameEn: 'Hijabi Jacket', price: 130, image: 'https://cdn.dsmcdn.com/ty1922/prod/QC_ENRICHMENT/20260617/10/e92c82a2-8756-3fea-8dae-4740fe527201/1_org_zoom.jpg', category: 'jacket', gender: 'women', age: 'adult', climate: 'cold', hijab: true, sizeType: 'letters', sizes: ['S','M','L','XL'] }
+];
+
+let allProducts = JSON.parse(localStorage.getItem('smartfit_products')) || [];
+if (allProducts.length === 0) {
+    allProducts = defaultProducts;
+    localStorage.setItem('smartfit_products', JSON.stringify(allProducts));
+}
+
+let cart = JSON.parse(localStorage.getItem('smartfit_cart')) || [];
+let wishlist = JSON.parse(localStorage.getItem('smartfit_wishlist')) || [];
+let orders = JSON.parse(localStorage.getItem('smartfit_orders')) || [];
+let currentFilter = 'all';
+let searchQuery = '';
+let selectedSizes = {};
+
+// ============================================================
+// ADMIN LOGIN
+// ============================================================
+function checkAdminLogin() {
+    const password = document.getElementById('adminPassword').value;
+    const errorEl = document.getElementById('adminLoginError');
+    if (password === ADMIN_PASSWORD) {
+        document.getElementById('adminLogin').classList.remove('active');
+        document.getElementById('adminPassword').value = '';
+        errorEl.style.display = 'none';
+        document.querySelector('[data-page="admin"]').style.display = '';
+        showPage('admin');
+    } else {
+        errorEl.style.display = 'block';
+        document.getElementById('adminPassword').value = '';
+    }
+}
+
+function closeAdminLogin() {
+    document.getElementById('adminLogin').classList.remove('active');
+    document.getElementById('adminPassword').value = '';
+    document.getElementById('adminLoginError').style.display = 'none';
+    showPage('home');
+}
+
+// ============================================================
+// CHECKOUT MODAL
+// ============================================================
+function openCheckout() {
+    if (cart.length === 0) {
+        const msg = document.getElementById('langSelect').value === 'ar' ? 'السلة فارغة' : 'Cart is empty';
+        alert(msg);
+        return;
+    }
+    const lang = document.getElementById('langSelect').value;
+    const t = translations[lang] || translations['en'];
+    const summary = document.getElementById('modalOrderSummary');
+    let total = 0;
+    summary.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        const productName = lang === 'en' ? (item.nameEn || item.name) : item.name;
+        return `<div class="item"><span>${productName} (Size ${item.size}) × ${item.qty}</span><span>${itemTotal} AED</span></div>`;
+    }).join('');
+    summary.innerHTML += `<div class="item" style="font-weight:bold; border-bottom:none; padding-top:0.5rem;">
+        <span>${lang === 'ar' ? 'المجموع الكلي' : 'Total'}</span>
+        <span style="color:#6C63FF;">${total} AED</span>
+    </div>`;
+    const name = localStorage.getItem('profName') || '';
+    const phone = localStorage.getItem('profPhone') || '';
+    const address = localStorage.getItem('profAddress') || '';
+    document.getElementById('modalCustomerName').value = name;
+    document.getElementById('modalCustomerPhone').value = phone;
+    document.getElementById('modalCustomerAddress').value = address;
+    document.getElementById('checkoutModal').classList.add('active');
+    applyTranslations();
+}
+
+function closeCheckout() {
+    document.getElementById('checkoutModal').classList.remove('active');
+}
+
+function confirmCheckout() {
+    const name = document.getElementById('modalCustomerName').value.trim();
+    const phone = document.getElementById('modalCustomerPhone').value.trim();
+    const address = document.getElementById('modalCustomerAddress').value.trim();
+    const payment = document.getElementById('modalPaymentMethod').value;
+    const lang = document.getElementById('langSelect').value;
+    if (!name || !phone || !address) {
+        const msg = lang === 'ar' ? '⚠️ الرجاء ملء جميع الحقول المطلوبة' : '⚠️ Please fill all required fields';
+        alert(msg);
+        return;
+    }
+    cart.forEach(item => {
+        const order = {
+            id: Date.now() + Math.random() * 1000,
+            productId: item.id,
+            productName: item.name,
+            productNameEn: item.nameEn || item.name,
+            size: item.size,
+            price: item.price,
+            quantity: item.qty,
+            customerName: name,
+            customerPhone: phone,
+            customerAddress: address,
+            paymentMethod: payment,
+            status: 'قيد المعالجة',
+            date: new Date().toLocaleString()
+        };
+        orders.push(order);
+    });
+    localStorage.setItem('smartfit_orders', JSON.stringify(orders));
+    cart = [];
+    updateCartUI();
+    renderCart();
+    closeCheckout();
+    const msg = lang === 'ar'
+        ? '✅ تم تأكيد طلبك بنجاح! سيتم التواصل معك قريباً.'
+        : '✅ Order confirmed successfully! We will contact you soon.';
+    alert(msg);
+    showPage('home');
+}
+
+// ============================================================
+// PAGE ROUTING
+// ============================================================
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.nav-links a[data-page]').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+    });
+    if (pageId === 'shop') renderProducts('shopProducts', getFilteredProducts());
+    if (pageId === 'home') renderProducts('homeProducts', allProducts.slice(0,4));
+    if (pageId === 'wishlist') renderWishlist();
+    if (pageId === 'cart') renderCart();
+    if (pageId === 'admin') { renderAdminOrders(); renderAdminProducts(); }
+    document.getElementById('navLinks').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('[data-page]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = el.dataset.page;
+        if (page) {
+            if (page === 'admin') {
+                document.getElementById('adminLogin').classList.add('active');
+                document.getElementById('adminPassword').focus();
+                return;
+            }
+            showPage(page);
+        }
+    });
+});
+
+// ============================================================
+// THEME & HAMBURGER
+// ============================================================
+document.getElementById('themeToggle').addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    const icon = document.getElementById('themeToggle').querySelector('i');
+    icon.classList.toggle('fa-moon');
+    icon.classList.toggle('fa-sun');
+});
+
+document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+});
+
+// ============================================================
+// FILTERS & SEARCH
+// ============================================================
+document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderProducts('shopProducts', getFilteredProducts());
+    });
+});
+
+document.getElementById('searchInput')?.addEventListener('input', (e) => {
+    searchQuery = e.target.value.toLowerCase();
+    renderProducts('shopProducts', getFilteredProducts());
+});
+
+function getFilteredProducts() {
+    let filtered = allProducts;
+    if (currentFilter !== 'all') {
+        if (['women', 'men'].includes(currentFilter)) {
+            filtered = filtered.filter(p => p.gender === currentFilter);
+        } else if (['kids', 'elderly'].includes(currentFilter)) {
+            filtered = filtered.filter(p => p.age === currentFilter);
+        } else if (currentFilter === 'hijab') {
+            filtered = filtered.filter(p => p.hijab === true);
+        } else {
+            filtered = filtered.filter(p => p.category === currentFilter);
+        }
+    }
+    if (searchQuery.trim() !== '') {
+        filtered = filtered.filter(p =>
+            p.name.includes(searchQuery) ||
+            p.nameEn.toLowerCase().includes(searchQuery) ||
+            p.category.includes(searchQuery)
+        );
+    }
+    return filtered;
+}
+
+// ============================================================
+// RENDER PRODUCTS
+// ============================================================
+function renderProducts(containerId, items) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const lang = document.getElementById('langSelect').value;
+
+    const categoryMap = {
+        ar: { shoes: 'شوزات', jacket: 'جاكيتات', tshirt: 'تيشيرت', pants: 'بناطيل', hijab: 'محجبات' },
+        en: { shoes: 'Shoes', jacket: 'Jackets', tshirt: 'T-Shirts', pants: 'Pants', hijab: 'Hijabi' }
+    };
+    const genderMap = {
+        ar: { women: 'نسائي', men: 'رجالي', unisex: 'للجنسين' },
+        en: { women: 'Women', men: 'Men', unisex: 'Unisex' }
+    };
+    const ageMap = {
+        ar: { adult: 'بالغ', kids: 'أطفال', elderly: 'كبار السن' },
+        en: { adult: 'Adult', kids: 'Kids', elderly: 'Elderly' }
+    };
+
+    const cat = categoryMap[lang] || categoryMap['ar'];
+    const gen = genderMap[lang] || genderMap['ar'];
+    const age = ageMap[lang] || ageMap['ar'];
+
+    if (items.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:#888;padding:2rem;">😅 <span data-key="no_products">No matching products</span></p>`;
+        return;
+    }
+
+    container.innerHTML = items.map(p => {
+        const productName = lang === 'en' ? p.nameEn : p.name;
+        const categoryTrans = cat[p.category] || p.category;
+        const genderTrans = gen[p.gender] || p.gender;
+        const ageTrans = age[p.age] || p.age;
+
+        const sizeList = p.sizes || (p.sizeType === 'numbers' ? NUMBER_SIZES : LETTER_SIZES);
+        const sizeOptions = sizeList.map(s => 
+            `<button class="size-btn" data-size="${s}" onclick="selectSize(${p.id}, '${s}')">${s}</button>`
+        ).join('');
+
+        return `
+            <div class="product-card glass-4d">
+                <img class="product-img" src="${p.image}" alt="${productName}" loading="lazy">
+                <div class="product-info">
+                    <div class="product-title">${productName}</div>
+                    <div class="product-category">${categoryTrans} • ${genderTrans} • ${ageTrans}</div>
+                    <div class="product-price">${p.price} AED</div>
+                    <div class="size-selector" id="sizeSelector_${p.id}">
+                        ${sizeOptions}
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn-add" onclick="addToCartWithSize(${p.id})"><i class="fas fa-plus"></i> <span data-key="add_btn">Add to Cart</span></button>
+                        <button class="btn-wishlist ${isWishlisted(p.id) ? 'liked' : ''}" onclick="toggleWishlist(${p.id})"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    applyTranslations();
+}
+
+function selectSize(productId, size) {
+    selectedSizes[productId] = size;
+    document.querySelectorAll(`#sizeSelector_${productId} .size-btn`).forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.size === size);
+    });
+}
+
+function addToCartWithSize(productId) {
+    const product = allProducts.find(p => p.id === productId);
+    const size = selectedSizes[productId];
+    if (!size) {
+        const msg = document.getElementById('langSelect').value === 'ar' ? '⚠️ الرجاء اختيار المقاس أولاً' : '⚠️ Please select a size first';
+        alert(msg);
+        return;
+    }
+    const existing = cart.find(i => i.id === productId && i.size === size);
+    if (existing) {
+        existing.qty++;
+    } else {
+        cart.push({ 
+            id: productId, 
+            name: product.name,
+            nameEn: product.nameEn || product.name,
+            price: product.price, 
+            size: size,
+            qty: 1 
+        });
+    }
+    updateCartUI();
+    const msg = document.getElementById('langSelect').value === 'ar' 
+        ? `✅ تمت إضافة ${product.name} (مقاس ${size}) إلى السلة` 
+        : `✅ ${product.nameEn || product.name} (Size ${size}) added to cart`;
+    alert(msg);
+}
+
+// ============================================================
+// WISHLIST
+// ============================================================
+function toggleWishlist(id) {
+    const idx = wishlist.indexOf(id);
+    if (idx > -1) wishlist.splice(idx, 1);
+    else wishlist.push(id);
+    localStorage.setItem('smartfit_wishlist', JSON.stringify(wishlist));
+    renderProducts('shopProducts', getFilteredProducts());
+    renderWishlist();
+    renderProducts('homeProducts', allProducts.slice(0,4));
+}
+
+function isWishlisted(id) { return wishlist.includes(id); }
+
+function renderWishlist() {
+    const container = document.getElementById('wishlistProducts');
+    if (!container) return;
+    const items = allProducts.filter(p => wishlist.includes(p.id));
+    if (items.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:#888;padding:2rem;">❤️ <span data-key="wishlist_empty">No products in wishlist</span></p>`;
+        return;
+    }
+    container.innerHTML = items.map(p => `
+        <div class="product-card glass-4d">
+            <img class="product-img" src="${p.image}" alt="${p.name}">
+            <div class="product-info">
+                <div class="product-title">${p.name}</div>
+                <div class="product-price">${p.price} AED</div>
+                <button class="btn-add" onclick="addToCart(${p.id}, '${p.name}', ${p.price})" style="width:100%;"><i class="fas fa-plus"></i> <span data-key="add_btn">Add to Cart</span></button>
+                <button class="btn-wishlist liked" onclick="toggleWishlist(${p.id})" style="width:100%; margin-top:0.5rem;"><i class="fas fa-heart"></i> <span data-key="wishlist_remove">Remove from wishlist</span></button>
+            </div>
+        </div>
+    `).join('');
+    applyTranslations();
+}
+
+// ============================================================
+// CART
+// ============================================================
+function updateCartUI() {
+    const count = cart.reduce((s,i) => s + i.qty, 0);
+    document.getElementById('cartCount').innerText = count;
+    localStorage.setItem('smartfit_cart', JSON.stringify(cart));
+}
+
+function removeFromCart(id, size) {
+    cart = cart.filter(i => !(i.id === id && i.size === size));
+    updateCartUI();
+    renderCart();
+}
+
+function renderCart() {
+    const container = document.getElementById('cartItems');
+    const totalContainer = document.getElementById('cartTotal');
+    if (!container) return;
+    if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:#888;padding:1.5rem;">🛒 <span data-key="cart_empty">Cart is empty</span></p>`;
+        totalContainer.innerHTML = '';
+        return;
+    }
+    const lang = document.getElementById('langSelect').value;
+    let total = 0;
+    container.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        const productName = lang === 'en' ? (item.nameEn || item.name) : item.name;
+        return `<div class="cart-item">
+            <span>${productName} (Size ${item.size}) × ${item.qty}</span>
+            <span>${itemTotal} AED <button onclick="removeFromCart(${item.id}, '${item.size}')">❌</button></span>
+        </div>`;
+    }).join('');
+    const totalText = document.getElementById('langSelect').value === 'ar' ? 'المجموع الكلي' : 'Total';
+    totalContainer.innerHTML = `<strong>${totalText}: ${total} AED</strong>`;
+}
+
+// ============================================================
+// PAYMENT OPTIONS
+// ============================================================
+let selectedPayment = 'cash';
+document.querySelectorAll('.payment-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+        document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        selectedPayment = opt.dataset.payment;
+    });
+});
+
+document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+
+// ============================================================
+// PROFILE
+// ============================================================
+document.getElementById('saveProfileBtn').addEventListener('click', () => {
+    const fields = ['profName','profAge','profSkin','profHeight','profWeight','profPhone','profEmail','profLocation','profAddress'];
+    fields.forEach(id => {
+        const val = document.getElementById(id).value;
+        if (val) localStorage.setItem(id, val);
+    });
+    const msg = document.getElementById('langSelect').value === 'ar' ? '✅ تم حفظ البيانات بنجاح!' : '✅ Profile saved successfully!';
+    document.getElementById('profileStatus').innerText = msg;
+    setTimeout(() => document.getElementById('profileStatus').innerText = '', 3000);
+});
+
+// ============================================================
+// ADMIN FUNCTIONS
+// ============================================================
+function renderAdminOrders() {
+    const container = document.getElementById('adminOrdersList');
+    if (!container) return;
+    if (!orders.length) {
+        container.innerHTML = '<p style="text-align:center;color:#888;padding:2rem;">📭 No orders yet</p>';
+        return;
+    }
+    const lang = document.getElementById('langSelect').value;
+    let html = `<table class="admin-table">
+        <tr>
+            <th>#</th><th>Product</th><th>Size</th><th>Qty</th><th>Price</th>
+            <th>Customer</th><th>Phone</th><th>Address</th>
+            <th>Payment</th><th>Status</th><th>Action</th>
+        </tr>`;
+    orders.forEach((order, index) => {
+        // البحث عن المنتج باستخدام productId
+        const product = allProducts.find(p => p.id === order.productId);
+        let productDisplay;
+        if (product) {
+            productDisplay = lang === 'en' ? (product.nameEn || product.name) : product.name;
+        } else {
+            productDisplay = lang === 'en' ? (order.productNameEn || order.productName) : order.productName;
+        }
+
+        const statusClass = {
+            'قيد المعالجة': 'status-pending',
+            'تم الشحن': 'status-shipped',
+            'تم التسليم': 'status-delivered'
+        };
+        const statusText = {
+            'قيد المعالجة': 'Pending',
+            'تم الشحن': 'Shipped',
+            'تم التسليم': 'Delivered'
+        };
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${productDisplay}</td>
+                <td>${order.size || 'N/A'}</td>
+                <td>${order.quantity || 1}</td>
+                <td>${order.price} AED</td>
+                <td>${order.customerName}</td>
+                <td>${order.customerPhone}</td>
+                <td>${order.customerAddress}</td>
+                <td>${order.paymentMethod}</td>
+                <td class="${statusClass[order.status] || 'status-pending'}">${statusText[order.status] || order.status}</td>
+                <td>
+                    <select onchange="updateOrderStatus(${index}, this.value)">
+                        <option value="قيد المعالجة" ${order.status === 'قيد المعالجة' ? 'selected' : ''}>Pending</option>
+                        <option value="تم الشحن" ${order.status === 'تم الشحن' ? 'selected' : ''}>Shipped</option>
+                        <option value="تم التسليم" ${order.status === 'تم التسليم' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                </td>
+            </tr>
+        `;
+    });
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+function updateOrderStatus(index, status) {
+    orders[index].status = status;
+    localStorage.setItem('smartfit_orders', JSON.stringify(orders));
+    renderAdminOrders();
+}
+
+function renderAdminProducts() {
+    const container = document.getElementById('adminProductsList');
+    if (!container) return;
+    if (!allProducts.length) {
+        container.innerHTML = '<p style="text-align:center;color:#888;padding:2rem;">🛍️ No products</p>';
+        return;
+    }
+    const lang = document.getElementById('langSelect').value;
+    let html = `<table class="admin-table">
+        <tr><th>#</th><th>Name</th><th>Price</th><th>Category</th><th>Gender</th><th>Age</th><th>Sizes</th><th>Delete</th></tr>`;
+    allProducts.forEach((p, index) => {
+        const displayName = lang === 'en' ? (p.nameEn || p.name) : p.name;
+        const sizes = p.sizes ? p.sizes.join(', ') : 'All sizes';
+        html += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${displayName}</td>
+                <td>${p.price} AED</td>
+                <td>${p.category}</td>
+                <td>${p.gender}</td>
+                <td>${p.age}</td>
+                <td>${sizes}</td>
+                <td><button class="btn-cancel" onclick="adminDeleteProduct(${index})" style="padding:0.2rem 0.8rem; border-radius:40px; border:none; background:#ff4757; color:#fff; cursor:pointer;">🗑️</button></td>
+            </tr>
+        `;
+    });
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+// ===== Size management =====
+let currentSizeType = 'letters';
+const sizeCheckboxesContainer = document.getElementById('sizeCheckboxes');
+
+function updateSizeCheckboxes() {
+    const type = document.getElementById('prodSizeType').value;
+    currentSizeType = type;
+    const sizes = type === 'numbers' ? NUMBER_SIZES : LETTER_SIZES;
+    sizeCheckboxesContainer.innerHTML = sizes.map(s => `
+        <label style="display:inline-flex; align-items:center; gap:0.2rem; font-size:0.8rem;">
+            <input type="checkbox" class="size-check" value="${s}"> ${s}
+        </label>
+    `).join('');
+}
+
+document.getElementById('prodSizeType').addEventListener('change', updateSizeCheckboxes);
+updateSizeCheckboxes();
+
+function adminAddProduct() {
+    const name = document.getElementById('prodName').value.trim();
+    const nameEn = document.getElementById('prodNameEn').value.trim();
+    const price = parseFloat(document.getElementById('prodPrice').value);
+    const image = document.getElementById('prodImage').value.trim() || 'https://picsum.photos/seed/' + Date.now() + '/400/400';
+    const category = document.getElementById('prodCategory').value;
+    const gender = document.getElementById('prodGender').value;
+    const age = document.getElementById('prodAge').value;
+    const climate = document.getElementById('prodClimate').value;
+    const hijab = document.getElementById('prodHijab').checked;
+    const sizeType = document.getElementById('prodSizeType').value;
+
+    if (!name || !price) {
+        alert('⚠️ Please enter product name and price');
+        return;
+    }
+
+    const sizes = [];
+    document.querySelectorAll('.size-check:checked').forEach(cb => sizes.push(cb.value));
+    if (sizes.length === 0) {
+        if (sizeType === 'numbers') {
+            sizes.push('39','40','41','42','43');
+        } else {
+            sizes.push('S','M','L','XL');
+        }
+    }
+
+    const newProduct = {
+        id: Date.now(),
+        name, nameEn, price, image, category, gender, age, climate,
+        hijab: hijab || false,
+        sizeType: sizeType,
+        sizes: sizes
+    };
+
+    allProducts.push(newProduct);
+    localStorage.setItem('smartfit_products', JSON.stringify(allProducts));
+    renderAdminProducts();
+    renderProducts('shopProducts', getFilteredProducts());
+    renderProducts('homeProducts', allProducts.slice(0,4));
+
+    document.getElementById('prodName').value = '';
+    document.getElementById('prodNameEn').value = '';
+    document.getElementById('prodPrice').value = '';
+    document.getElementById('prodImage').value = '';
+    document.querySelectorAll('.size-check:checked').forEach(cb => cb.checked = false);
+    document.getElementById('prodHijab').checked = false;
+    updateSizeCheckboxes();
+
+    alert('✅ Product added successfully!');
+}
+
+function adminDeleteProduct(index) {
+    if (confirm('Are you sure you want to delete this product?')) {
+        allProducts.splice(index, 1);
+        localStorage.setItem('smartfit_products', JSON.stringify(allProducts));
+        renderAdminProducts();
+        renderProducts('shopProducts', getFilteredProducts());
+        renderProducts('homeProducts', allProducts.slice(0,4));
+    }
+}
+
+// ============================================================
+// ADMIN TABS
+// ============================================================
+document.querySelectorAll('.admin-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+});
+
+// ============================================================
+// TRANSLATIONS
+// ============================================================
+const translations = {
+    ar: {
+        nav_home: 'الرئيسية', nav_recommend: 'التوصيات', nav_shop: 'المتجر',
+        nav_profile: 'بروفايلي', nav_wishlist: 'المفضلة', nav_cart: 'السلة', nav_admin: 'الأدمن',
+        hero_title: 'ملابس رياضية ذكية', hero_sub: 'بتقنية الذكاء الاصطناعي',
+        hero_desc: 'توصيات دقيقة للمقاس، القماش، والتصميم بناءً على قياساتك، نشاطك، والمناخ — في ثوانٍ.',
+        hero_btn1: '✨ جربي التوصية الذكية', hero_btn2: '🛍️ تسوقي الآن',
+        features_title: '✨ لماذا SmartFit AI؟',
+        f1_title: 'قياسات دقيقة', f1_desc: 'تحليل طولك ووزنك ومحيط صدرك لتحديد المقاس المثالي',
+        f2_title: 'مراعاة المناخ', f2_desc: 'نختار الأقمشة المناسبة للصيف، الشتاء، والمعتدل',
+        f3_title: 'تصميم حسب النشاط', f3_desc: 'تصميمات خاصة للجري، اليوجا، كرة القدم، والجيم',
+        trending_title: '🔥 الأكثر مبيعاً',
+        rec_title: '🤖 توصية ذكية مخصصة', rec_btn: '✨ احصلي على التوصية',
+        shop_title: '🛍️ جميع المنتجات',
+        search_placeholder: '🔍 ابحث عن منتج...',
+        filter_all: 'الكل', filter_shoes: '👟 شوزات', filter_jacket: '🧥 جاكيتات',
+        filter_tshirt: '👕 تي شيرت', filter_pants: '👖 بناطيل',
+        filter_women: '👩 نسائي', filter_men: '👨 رجالي',
+        filter_hijab: '🧕 محجبات', filter_kids: '🧒 أطفال', filter_elderly: '👴 كبار السن',
+        wishlist_title: '❤️ قائمة المفضلات', wishlist_empty: 'لا توجد منتجات في المفضلة',
+        wishlist_remove: 'إزالة من المفضلة',
+        profile_title: '👤 ملفي الشخصي', profile_save: '💾 حفظ البيانات',
+        prof_name: 'الاسم الكامل', prof_age: 'العمر', prof_skin: 'لون البشرة',
+        prof_height: 'الطول (سم)', prof_weight: 'الوزن (كجم)', prof_phone: 'رقم الهاتف',
+        prof_email: 'البريد الإلكتروني', prof_location: 'الموقع (المدينة)',
+        prof_address: 'عنوان التوصيل (الشارع، المنزل)',
+        delivery_address: '📍 عنوان التوصيل:',
+        payment_method: '💳 طريقة الدفع:',
+        pay_cash: 'كاش عند الاستلام',
+        pay_card: 'بطاقة ائتمانية',
+        pay_apple: 'Apple Pay',
+        pay_bank: 'تحويل بنكي',
+        cart_title: '🛒 سلة التسوق', cart_empty: 'السلة فارغة', cart_checkout: '💳 إتمام الشراء',
+        add_btn: 'أضف للسلة', no_products: 'لا توجد منتجات مطابقة',
+        footer_desc: 'توصيات ذكية للملابس الرياضية',
+        footer_links: 'روابط سريعة', footer_social: 'تابعينا',
+        footer_rights: 'جميع الحقوق محفوظة',
+        admin_orders_title: '📋 جميع الطلبات',
+        admin_add_product: '➕ إضافة منتج جديد',
+        admin_products_list: '📋 المنتجات الحالية',
+        admin_login: 'دخول الأدمن',
+        admin_login_hint: 'أدخل كلمة المرور',
+        admin_login_error: 'كلمة المرور غير صحيحة',
+        admin_login_btn: 'دخول',
+        admin_cancel: 'إلغاء',
+        checkout_title: 'تأكيد الطلب',
+        checkout_name: 'الاسم الكامل *',
+        checkout_phone: 'رقم الهاتف *',
+        checkout_address: 'عنوان التوصيل *',
+        checkout_confirm: '✅ تأكيد الطلب',
+        checkout_cancel: '❌ إلغاء',
+        act_running: '🏃 جري', act_yoga: '🧘 يوجا', act_football: '⚽ كرة قدم', act_gym: '💪 جيم',
+        cli_hot: '☀️ حار', cli_moderate: '🌤️ معتدل', cli_cold: '❄️ بارد',
+        rec_size: '📏 المقاس', rec_fabric: '🧵 القماش', rec_design: '✂️ التصميم',
+        rec_advice: '💡 نصيحة', rec_shop: '🛍️ تسوق المنتجات المناسبة',
+        rec_loading: '⏳ جاري التحليل...', rec_error: '❌ خطأ في الاتصال بالخادم',
+        rec_fallback: 'تمتعي بتجربة رياضية ممتعة!',
+        select_activity: '🏃 نوع الرياضة:', select_climate: '🌤️ المناخ:',
+        select_Height: '📏 الطول (سم):', select_Weight: '⚖️ الوزن (كغ):',
+        select_Chest: '📏 محيط الصدر (سم):', select_garment: '🧥 نوع الملابس:',
+        garment_any: '✨ أي نوع', garment_shoes: '👟 حذاء', garment_tshirt: '👕 قميص/تيشيرت',
+        garment_jacket: '🧥 جاكيت', garment_pants: '👖 بنطلون'
+    },
+    en: {
+        nav_home: 'Home', nav_recommend: 'Recommendations', nav_shop: 'Shop',
+        nav_profile: 'Profile', nav_wishlist: 'Wishlist', nav_cart: 'Cart', nav_admin: 'Admin',
+        hero_title: 'Smart Sportswear', hero_sub: 'Powered by AI',
+        hero_desc: 'Get accurate size, fabric, and design recommendations based on your measurements, activity, and climate — in seconds.',
+        hero_btn1: '✨ Try Smart Fit', hero_btn2: '🛍️ Shop Now',
+        features_title: '✨ Why SmartFit AI?',
+        f1_title: 'Precise Measurements', f1_desc: 'Analyze height, weight, and chest to find your perfect size.',
+        f2_title: 'Climate-Aware Fabrics', f2_desc: 'Choose the right material for hot, cold, or moderate weather.',
+        f3_title: 'Activity-Specific Design', f3_desc: 'Special designs for running, yoga, football, and gym.',
+        trending_title: '🔥 Trending Products',
+        rec_title: '🤖 Smart AI Recommendation', rec_btn: '✨ Get Recommendation',
+        shop_title: '🛍️ All Products',
+        search_placeholder: '🔍 Search for a product...',
+        filter_all: 'All', filter_shoes: '👟 Shoes', filter_jacket: '🧥 Jackets',
+        filter_tshirt: '👕 T-Shirts', filter_pants: '👖 Pants',
+        filter_women: '👩 Women', filter_men: '👨 Men',
+        filter_hijab: '🧕 Hijabi', filter_kids: '🧒 Kids', filter_elderly: '👴 Elderly',
+        wishlist_title: '❤️ Wishlist', wishlist_empty: 'No products in wishlist',
+        wishlist_remove: 'Remove from wishlist',
+        profile_title: '👤 My Profile', profile_save: '💾 Save Data',
+        prof_name: 'Full Name', prof_age: 'Age', prof_skin: 'Skin Tone',
+        prof_height: 'Height (cm)', prof_weight: 'Weight (kg)', prof_phone: 'Phone Number',
+        prof_email: 'Email', prof_location: 'Location (City)',
+        prof_address: 'Delivery Address (Street, House)',
+        delivery_address: '📍 Delivery Address:',
+        payment_method: '💳 Payment Method:',
+        pay_cash: 'Cash on Delivery',
+        pay_card: 'Credit Card',
+        pay_apple: 'Apple Pay',
+        pay_bank: 'Bank Transfer',
+        cart_title: '🛒 Shopping Cart', cart_empty: 'Cart is empty', cart_checkout: '💳 Checkout',
+        add_btn: 'Add to Cart', no_products: 'No matching products',
+        footer_desc: 'Smart sportswear recommendations powered by AI',
+        footer_links: 'Quick Links', footer_social: 'Follow Us',
+        footer_rights: 'All Rights Reserved',
+        admin_orders_title: '📋 All Orders',
+        admin_add_product: '➕ Add New Product',
+        admin_products_list: '📋 Current Products',
+        admin_login: 'Admin Login',
+        admin_login_hint: 'Enter password',
+        admin_login_error: 'Incorrect password',
+        admin_login_btn: 'Login',
+        admin_cancel: 'Cancel',
+        checkout_title: 'Order Confirmation',
+        checkout_name: 'Full Name *',
+        checkout_phone: 'Phone Number *',
+        checkout_address: 'Delivery Address *',
+        checkout_confirm: '✅ Confirm Order',
+        checkout_cancel: '❌ Cancel',
+        act_running: '🏃 Running', act_yoga: '🧘 Yoga', act_football: '⚽ Football', act_gym: '💪 Gym',
+        cli_hot: '☀️ Hot', cli_moderate: '🌤️ Moderate', cli_cold: '❄️ Cold',
+        rec_size: '📏 Size', rec_fabric: '🧵 Fabric', rec_design: '✂️ Design',
+        rec_advice: '💡 Advice', rec_shop: '🛍️ Shop Related Products',
+        rec_loading: '⏳ Analyzing...', rec_error: '❌ Server connection error',
+        rec_fallback: 'Enjoy your workout!',
+        select_activity: '🏃 Sport Type:', select_climate: '🌤️ Climate:',
+        select_Height: '📏 Height (cm):', select_Weight: '⚖️ Weight (kg):',
+        select_Chest: '📏 Chest Circumference (cm):', select_garment: '🧥 Garment Type:',
+        garment_any: '✨ Any', garment_shoes: '👟 Shoes', garment_tshirt: '👕 T-Shirt',
+        garment_jacket: '🧥 Jacket', garment_pants: '👖 Pants'
+    }
+};
+
+function applyTranslations() {
+    const lang = document.getElementById('langSelect').value;
+    const t = translations[lang] || translations['en'];
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.dataset.key;
+        if (t[key]) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = t[key];
+            } else {
+                el.innerText = t[key];
+            }
+        }
+    });
+    document.querySelectorAll('#recActivity option, #recClimate option, #recGarment option').forEach(opt => {
+        const key = opt.dataset.key;
+        if (key && t[key]) opt.innerText = t[key];
+    });
+    document.getElementById('modalTitle').innerHTML = `📦 ${t.checkout_title || 'Order Confirmation'}`;
+    const isRtl = lang === 'ar';
+    document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+    document.body.classList.toggle('rtl', isRtl);
+    document.body.classList.toggle('ltr', !isRtl);
+    if (document.getElementById('admin').classList.contains('active')) {
+        renderAdminOrders();
+        renderAdminProducts();
+    }
+    renderCart();
+}
+
+document.getElementById('langSelect').addEventListener('change', () => {
+    applyTranslations();
+    renderProducts('shopProducts', getFilteredProducts());
+    renderProducts('homeProducts', allProducts.slice(0,4));
+    renderWishlist();
+    renderCart();
+});
+
+// ============================================================
+// RECOMMENDATION
+// ============================================================
+document.getElementById('recommendForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const height = parseFloat(document.getElementById('recHeight').value);
+    const weight = parseFloat(document.getElementById('recWeight').value);
+    const chest = parseFloat(document.getElementById('recChest').value) || 0;
+    const activity = document.getElementById('recActivity').value;
+    const climate = document.getElementById('recClimate').value;
+    const garment = document.getElementById('recGarment').value;
+    const lang = document.getElementById('langSelect').value;
+
+    const resultDiv = document.getElementById('recommendResult');
+    resultDiv.style.display = 'block';
+    const t = translations[lang] || translations['en'];
+    resultDiv.innerHTML = `<p style="text-align:center;color:#aaa;">${t.rec_loading || '⏳ Analyzing...'}</p>`;
+
+    function getSize(h, w) {
+        if (h < 160) return "S (Small)";
+        else if (h < 175) return w < 65 ? "M (Medium)" : "L (Large)";
+        else return w < 75 ? "XL (Extra Large)" : "XXL (Double Extra Large)";
+    }
+
+    function getFabric(act, cl, l) {
+        if (l === 'en') {
+            if (cl === "hot") return "Cool & Breathable Mesh";
+            else if (cl === "cold") return "Fleece / Thermal";
+            else return (act === "running" || act === "gym") ? "Moisture-wicking Polyester" : "Cotton-Elastane blend";
+        } else {
+            if (cl === "hot") return "قطن مبرد أو قماش شبكي (Breathable Mesh)";
+            else if (cl === "cold") return "فليس أو صوف حراري (Fleece / Thermal)";
+            else return (act === "running" || act === "gym") ? "بوليستر ماص للعرق" : "مزيج قطن وإيلاستين";
+        }
+    }
+
+    function getDesign(act, l, g) {
+        const designs = {
+            ar: {
+                any: { running: 'ملابس جري خفيفة', yoga: 'ملابس يوغا مرنة', football: 'ملابس كرة قدم واسعة', gym: 'ملابس رياضية عامة' },
+                shoes: { running: 'حذاء جري خفيف مع توسيد', yoga: 'حذاء يوغا مرن ومسطح', football: 'حذاء كرة قدم مع مرابط', gym: 'حذاء جيم متعدد الاستخدامات' },
+                tshirt: { running: 'قميص جري ماص للعرق', yoga: 'قميص يوغا قطني واسع', football: 'قميص كرة قدم خفيف', gym: 'قميص جيم بقصة رياضية' },
+                jacket: { running: 'جاكيت جري خفيف ضد الريح', yoga: 'جاكيت يوغا مريح', football: 'جاكيت كرة قدم دافئ', gym: 'جاكيت جيم خفيف' },
+                pants: { running: 'سروال جري طويل بمرونة', yoga: 'بنطلون يوغا عالي الخصر', football: 'سروال كرة قدم واسع', gym: 'سروال جيم مرن' }
+            },
+            en: {
+                any: { running: 'Light running wear', yoga: 'Flexible yoga wear', football: 'Loose football wear', gym: 'General sportswear' },
+                shoes: { running: 'Light cushioned running shoes', yoga: 'Flexible flat yoga shoes', football: 'Football boots with studs', gym: 'Versatile gym shoes' },
+                tshirt: { running: 'Moisture-wicking running shirt', yoga: 'Loose cotton yoga shirt', football: 'Light football shirt', gym: 'Athletic fit gym shirt' },
+                jacket: { running: 'Light windproof running jacket', yoga: 'Comfortable yoga jacket', football: 'Warm football jacket', gym: 'Light gym jacket' },
+                pants: { running: 'Flexible long running pants', yoga: 'High-waist yoga pants', football: 'Loose football pants', gym: 'Flexible gym pants' }
+            }
+        };
+        const langMap = designs[l] || designs['ar'];
+        const garmentMap = langMap[g] || langMap['any'];
+        return garmentMap[act] || (l === 'en' ? 'General sportswear' : 'ملابس رياضية');
+    }
+
+    function getAdvice(act, cl, l) {
+        if (l === 'en') {
+            if (cl === "hot" && act === "running") return "Choose light colors to reflect sun, and wear a cap";
+            else if (cl === "cold") return "Layer up: cotton base + thermal outer layer";
+            else return "Ensure clothes don't restrict your movement during exercise";
+        } else {
+            if (cl === "hot" && act === "running") return "اختاري ألوان فاتحة تعكس الشمس، واحرصي على ارتداء قبعة";
+            else if (cl === "cold") return "ارتدي طبقات: الطبقة الأولى قطن، والثانية قماش حراري";
+            else return "تأكدي من أن الملابس لا تقيد حركتك أثناء التمرين";
+        }
+    }
+
+    const size = getSize(height, weight);
+    const fabric = getFabric(activity, climate, lang);
+    const design = getDesign(activity, lang, garment);
+    const advice = getAdvice(activity, climate, lang);
+
+    const matchedProduct = allProducts.find(p => 
+        p.category === activity && p.climate === climate
+    );
+
+    let productHtml = '';
+    if (matchedProduct) {
+        const productName = lang === 'en' ? matchedProduct.nameEn : matchedProduct.name;
+        productHtml = `
+            <div class="rec-product-match">
+                <img src="${matchedProduct.image}" alt="${productName}">
+                <div>
+                    <strong>${productName}</strong><br>
+                    <span style="color:#6C63FF; font-weight:bold;">${matchedProduct.price} AED</span>
+                    <br>
+                    <span style="font-size:0.8rem; color:#888;">Sizes: ${(matchedProduct.sizes || (matchedProduct.sizeType === 'numbers' ? NUMBER_SIZES : LETTER_SIZES)).join(' • ')}</span>
+                </div>
+                <button onclick="addToCartWithSize(${matchedProduct.id})" class="btn-primary" style="padding:0.4rem 1.5rem; border:none; border-radius:40px; cursor:pointer; font-size:0.85rem;">
+                    🛒 ${lang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}
+                </button>
+            </div>
+        `;
+    } else {
+        productHtml = `<p style="color:#888; margin-top:0.8rem;">⚠️ ${lang === 'ar' ? 'لا توجد منتجات مطابقة حالياً' : 'No matching products available'}</p>`;
+    }
+
+    resultDiv.innerHTML = `
+        <div class="rec-card glass-4d">
+            <div class="rec-info">
+                <h3>🔍 ${lang === 'ar' ? 'توصيتك الذكية' : 'Your Smart Recommendation'}</h3>
+                <p><strong>${t.rec_size}:</strong> ${size}</p>
+                <p><strong>${t.rec_fabric}:</strong> ${fabric}</p>
+                <p><strong>${t.rec_design}:</strong> ${design}</p>
+                <p><strong>${t.rec_advice}:</strong> ${advice}</p>
+                <p style="margin-top:0.8rem; padding:0.5rem; background:rgba(108,99,255,0.1); border-radius:1rem;">
+                    💡 ${lang === 'ar' ? 'المقاس الموصى به' : 'Recommended Size'}: ${size}
+                </p>
+                <hr style="border-color:rgba(255,255,255,0.05); margin:1rem 0;">
+                <h4>🛍️ ${lang === 'ar' ? 'منتج مقترح لك' : 'Suggested Product'}:</h4>
+                ${productHtml}
+                <a href="#" data-page="shop" class="btn-primary" style="display:inline-block; margin-top:0.8rem;">${t.rec_shop}</a>
+            </div>
+        </div>
+    `;
+
+    resultDiv.querySelector('[data-page]').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('shop');
+    });
+});
+
+// ============================================================
+// ADMIN HASH CHECK
+// ============================================================
+function checkAdminHash() {
+    if (window.location.hash === '#admin') {
+        setTimeout(() => {
+            document.getElementById('adminLogin').classList.add('active');
+            document.getElementById('adminPassword').focus();
+        }, 300);
+    }
+}
+
+window.addEventListener('load', () => {
+    ['profName','profAge','profSkin','profHeight','profWeight','profPhone','profEmail','profLocation','profAddress'].forEach(id => {
+        const val = localStorage.getItem(id);
+        if (val) document.getElementById(id).value = val;
+    });
+    const savedAddress = localStorage.getItem('profAddress');
+    if (savedAddress) document.getElementById('deliveryAddress').value = savedAddress;
+    
+    document.getElementById('langSelect').value = 'en';
+    applyTranslations();
+    
+    updateCartUI();
+    renderProducts('homeProducts', allProducts.slice(0,4));
+    renderProducts('shopProducts', getFilteredProducts());
+    renderWishlist();
+    applyTranslations();
+    
+    checkAdminHash();
+});
+
+window.addEventListener('hashchange', checkAdminHash);
+
+document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        checkAdminLogin();
+    }
+});
+</script>
+</body>
+</html>
